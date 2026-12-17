@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOCKUP — Request a Callback | Drain Flow (NOT LIVE)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="[MOCKUP - NOT LIVE] Drain Flow Request-a-Callback form - design review only">
+<meta property="og:description" content="Design review mockup only. NOT part of the live Drain Flow website. NOT a real service page.">
+<meta property="og:image" content="https://drainflowpro.com/images/Drain%20Flow%20crest.jfif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- THE REAL SITE'S STYLESHEETS — this page will inherit them when built -->
+<link rel="stylesheet" href="mockup-assets/styles.css">
+<link rel="stylesheet" href="mockup-assets/styles.multipage.css">
+<style>
+  /* =====================================================
+     MOCKUP-SPECIFIC OVERRIDES ONLY.
+     Everything else comes from the real stylesheets,
+     so this mockup's look = the real page's look.
+     ===================================================== */
+
+  /* form field styles (real site has none for these — mockup defines them) */
+  .text-input, .select-input, .textarea-input {
+    width: 100%; background: var(--color-bg-card-solid); border: 1px solid var(--color-border-bright);
+    color: var(--color-text); padding: 13px 15px; border-radius: var(--radius-md);
+    font-family: var(--font-body); font-size: 15.5px; transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .text-input:focus, .select-input:focus, .textarea-input:focus {
+    outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.18);
+  }
+  .textarea-input { min-height: 110px; resize: vertical; }
+
+  /* form container card (real site has no .form-card — mockup defines it) */
+  .form-card {
+    background: var(--color-bg-card); border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-md);
+  }
+
+  /* "Why a form?" sidebar card */
+  .plain-talk {
+    margin-top: 18px; background: var(--color-bg-card); border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: 20px;
+  }
+  .plain-talk h5 { font-family: var(--font-display); font-size: 21px; letter-spacing: 1px; color: var(--color-accent); margin-bottom: 8px; }
+  .plain-talk p { font-size: 14px; color: var(--color-text-muted); }
+  .plain-talk p + p { margin-top: 8px; }
+
+  /* the site header is position:fixed (z-index 1000, ~220px tall on mobile —
+     multi-row wrap). This is MOCKUP-ONLY: in the REAL build the banner won't
+     exist and the site's own header spacing works as-is (all existing pages). */
+  .mock-banner {
+    position: relative;
+    z-index: 2000;
+    margin-top: 220px;
+  }
+
+  /* form field spacing */
+  .q-block { margin-bottom: 22px; }
+  .q-label { display: block; font-weight: 600; color: var(--color-text-bright); margin-bottom: 4px; }
+  .q-why { display: block; font-size: 12.5px; color: var(--color-accent); margin-bottom: 8px; letter-spacing: .3px; }
+  .q-note { font-size: 12.5px; color: var(--color-text-muted); margin-top: 6px; }
+  .req { color: var(--color-primary-light); font-size: 13px; font-weight: 600; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span {
+    display: inline-block; padding: 10px 18px; border-radius: var(--radius-full);
+    border: 1px solid var(--color-border-bright); background: var(--color-bg-card-solid);
+    color: var(--color-text); font-size: 14.5px; cursor: pointer; transition: all .15s ease;
+  }
+  .chip input:checked + span { background: var(--color-accent); color: #003d00; border-color: var(--color-accent); font-weight: 700; }
+
+  .upload-box {
+    border: 2px dashed var(--color-border-bright); border-radius: var(--radius-md);
+    padding: 22px; text-align: center; color: var(--color-text-muted); cursor: pointer;
+    transition: all .15s ease; background: rgba(21, 27, 35, 0.5);
+  }
+  .upload-box:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+  .reassure {
+    margin-top: 14px; padding: 14px 16px; border-left: 3px solid var(--color-primary);
+    background: rgba(30, 144, 255, 0.08); border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    font-size: 14px; color: var(--color-text);
+  }
+
+  /* success state */
+  .success-card { display: none; background: rgba(57,255,20,0.1); border: 1px solid var(--color-accent); border-radius: var(--radius-lg); padding: 40px 30px; text-align: center; }
+  .success-card.show { display: block; }
+  .success-card .big-check { font-size: 56px; }
+  .success-card h3 { font-family: var(--font-display); font-size: 34px; letter-spacing: 2px; color: var(--color-accent); margin: 10px 0 6px; }
+  .form-card.hide { display: none; }
+
+  .demo-toggles { text-align: center; margin: 30px 0 40px; }
+  .demo-toggles button {
+    background: var(--color-bg-card-solid); color: var(--color-text); border: 1px solid var(--color-border-bright);
+    padding: 10px 22px; border-radius: var(--radius-full); cursor: pointer;
+    font-family: var(--font-body); font-size: 14px; margin: 4px; transition: all .15s ease;
+  }
+  .demo-toggles button:hover, .demo-toggles button.active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-bright); }
+
+  /* mock banner (won't exist live) */
+  .mock-banner {
+    background: repeating-linear-gradient(45deg, #2a1f00, #2a1f00 20px, #3a2c00 20px, #3a2c00 40px);
+    color: #ffd166; text-align: center; padding: 10px 16px; font-size: 14px; border-bottom: 2px solid #ffd166;
+  }
+  .mock-banner strong { font-family: var(--font-display); font-size: 20px; letter-spacing: 1px; }
+
+  /* full-page screenshot-friendly: keep appendix readable */
+  .appendix { background: var(--color-bg-section); border-top: 1px solid var(--color-border); padding: 50px 0 80px; }
+  .appendix h3 { font-family: var(--font-display); font-size: 36px; letter-spacing: 2px; color: var(--color-text-bright); text-align: center; margin-bottom: 6px; }
+  .appendix .sub { text-align: center; color: var(--color-text-muted); margin-bottom: 30px; }
+  .qtable { width: 100%; border-collapse: collapse; background: var(--color-bg-card); border-radius: var(--radius-md); overflow: hidden; }
+  .qtable th, .qtable td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--color-border); font-size: 14.5px; vertical-align: top; }
+  .qtable th { background: var(--color-bg-card-solid); color: var(--color-accent); font-family: var(--font-display); font-size: 18px; letter-spacing: 1.5px; }
+  .qtable td:first-child { color: var(--color-text-bright); font-weight: 600; }
+  .qtable td:last-child { color: var(--color-text-muted); }
+  .badge-req { color: var(--color-primary-light); font-weight: 700; font-size: 12px; text-transform: uppercase; }
+  .badge-opt { color: var(--color-text-muted); font-size: 12px; text-transform: uppercase; }
+  .footer-note { text-align: center; color: var(--color-text-muted); font-size: 13px; padding: 26px 20px 40px; }
+</style>
+</head>
+<body>
+
+<div class="site-bg">
+  <img class="site-bg-image" src="mockup-assets/Rooter and Root Gremlin.jfif" alt="">
+  <div class="site-bg-overlay"></div>
+</div>
+
+<div class="mock-banner">
+  <strong>MOCKUP v2 — NOT LIVE</strong><br>
+  Design review only — new page added to the site, existing pages untouched. Built with the site's REAL stylesheets so it'll look exactly like this when live.
+</div>
+
+<header class="header">
+  <div class="container header-content">
+    <a class="logo" href="https://drainflowpro.com/">
+      <img src="mockup-assets/Drain Flow crest.jfif" alt="Drain Flow Sewer and Plumbing" class="logo-img">
+      <div class="logo-text">
+        <h1>DRAIN FLOW</h1>
+        <div class="tagline">Sewer & Plumbing Specialists</div>
+      </div>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="https://drainflowpro.com/">Home</a>
+      <a href="https://drainflowpro.com/services.html">Services</a>
+      <a href="https://drainflowpro.com/about.html">About</a>
+      <a href="https://drainflowpro.com/media.html">Media</a>
+      <a href="https://drainflowpro.com/blog.html">Blog</a>
+      <a href="https://drainflowpro.com/reviews.html">Reviews</a>
+      <a href="https://drainflowpro.com/faq.html">FAQ</a>
+      <a href="https://drainflowpro.com/contact.html">Contact</a>
+    </nav>
+    <a href="tel:+177****6767" class="header-phone">📞 (773) 451-6767</a>
+    <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ PAGE HERO (matches site interior pages) ============ -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-badge">🚨 24/7 Emergency Service</div>
+    <h1>Request a Callback</h1>
+    <p class="page-hero-sub">Six quick questions — Rambo calls you back, usually within the hour. No phone tag, no waiting on hold. Every question is listed below with all its options before you start.</p>
+  </div>
+</section>
+
+<!-- ============ THE FORM (all questions in one scroll) ============ -->
+<section class="page-section">
+  <div class="container">
+    <h2 class="section-title">The callback request</h2>
+    <p style="text-align:center; color:var(--color-text-muted); max-width:640px; margin:10px auto 30px;">
+      Six questions, all shown — nothing hidden, nothing extra. Takes about 40 seconds.
+    </p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="form-card" id="formCard">
+
+          <!-- Q1 -->
+          <div class="q-block">
+            <label class="q-label"><img src="mockup-assets/icon-power-rodding-and-snaking.png" alt="" style="width:22px;height:22px;vertical-align:-4px;margin-right:8px">1. What's the problem? <span class="req">(required)</span></label>
+            <span class="q-why">→ so Rambo knows which machine to bring (jetter vs. rodder vs. camera)</span>
+            <select class="select-input">
+              <option value="">Choose the closest match…</option>
+              <option>Toilet backing up / won't flush</option>
+              <option>Bathtub or shower won't drain</option>
+              <option>Kitchen sink slow or backed up</option>
+              <option>Laundry tub / floor drain backing up</option>
+              <option>Sewer line problem (multiple drains / bad smell)</option>
+              <option>Want a sewer camera inspection</option>
+              <option>Sump pump problem</option>
+              <option>Need a clean out installed</option>
+              <option>Something else / not sure</option>
+            </select>
+            <div class="q-note"><strong style="color:var(--color-text)">Dropdown options:</strong> toilet backup • bathtub/shower • kitchen sink • laundry tub/floor drain • sewer line • camera inspection • sump pump • clean out install • something else/not sure</div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="q-block">
+            <label class="q-label"><img src="mockup-assets/icon-emergency-backup-defense.png" alt="" style="width:22px;height:22px;vertical-align:-4px;margin-right:8px">2. How urgent is it? <span class="req">(required)</span></label>
+            <span class="q-why">→ so Rambo knows who to call first (his call — not an auto-scheduler)</span>
+            <div class="chip-row">
+              <label class="chip"><input type="radio" name="urgency" checked><span>Emergency — water rising now</span></label>
+              <label class="chip"><input type="radio" name="urgency"><span>Today if possible</span></label>
+              <label class="chip"><input type="radio" name="urgency"><span>This week</span></label>
+              <label class="chip"><input type="radio" name="urgency"><span>No rush — just need it handled</span></label>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="q-block">
+            <label class="q-label"><img src="mockup-assets/icon-sewer-line-repair.png" alt="" style="width:22px;height:22px;vertical-align:-4px;margin-right:8px">3. Where's the job? <span class="req">(required)</span></label>
+            <span class="q-why">→ so Rambo can route his day and confirm you're in the service area</span>
+            <input class="text-input" type="text" placeholder="Street address, city">
+            <div class="q-note">Serving Oak Forest, Tinley Park, Orland Park, Midlothian, Alsip, Blue Island & greater Chicagoland.</div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="q-block">
+            <label class="q-label"><img src="mockup-assets/icon-camera-inspection.png" alt="" style="width:22px;height:22px;vertical-align:-4px;margin-right:8px">4. Tell us more (optional but helpful)</label>
+            <span class="q-why">→ the details Rambo would ask on the phone anyway — saves you both the call</span>
+            <textarea class="textarea-input" placeholder="e.g. Both the basement floor drain and the downstairs toilet back up when the washing machine runs. Started yesterday."></textarea>
+          </div>
+
+          <!-- Q5 -->
+          <div class="q-block">
+            <label class="q-label"><img src="mockup-assets/icon-preventive-maintenance.png" alt="" style="width:22px;height:22px;vertical-align:-4px;margin-right:8px">5. Photos or video (optional)</label>
+            <span class="q-why">→ a picture of the problem saves a conversation — and often a second trip</span>
+            <div class="upload-box" onclick="this.querySelector('input').click()">
+              <img src="mockup-assets/icon-camera-inspection.png" alt="" style="width:44px;height:44px;margin-bottom:8px">
+              <strong>Tap to add photos</strong> (up to 4)<br>
+              <span style="font-size:12.5px">Pic of the drain, the setup, or the problem area</span>
+              <input type="file" multiple accept="image/*" style="display:none">
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="q-block">
+            <label class="q-label"><img src="mockup-assets/icon-flood-control.png" alt="" style="width:22px;height:22px;vertical-align:-4px;margin-right:8px">6. Best number to reach you <span class="req">(required)</span></label>
+            <span class="q-why">→ so Rambo can call you back — this is the whole point</span>
+            <input class="text-input" type="tel" placeholder="(773) 555-0123">
+            <div class="q-note">Your name too, so he knows who he's calling for.</div>
+          </div>
+
+          <button class="btn btn-primary btn-full" onclick="document.getElementById('formCard').classList.add('hide'); document.getElementById('successCard').classList.add('show');">Request my callback →</button>
+
+          <div class="reassure">
+            <strong>What happens next:</strong> Rambo (the owner) reads your request and calls you back — <strong>usually within the hour</strong>, or first thing in the morning for late-night non-emergencies. <strong>He'll work out the time with you on the phone.</strong> No auto-bookings, no "you're scheduled at 2pm" surprises — he builds his own schedule and calls you to set it.
+          </div>
+        </div>
+
+        <!-- success state -->
+        <div class="success-card" id="successCard">
+          <div class="big-check" style="color:var(--color-accent)">✓</div>
+          <h3>Request received!</h3>
+          <p>Rambo has your details and will call you back at the number you gave — usually within the hour.</p>
+          <p style="color:var(--color-text-muted); font-size:14px">If it's an emergency and you can't wait, call now: <a href="tel:+177****6767" style="color:var(--color-accent); font-weight:700">(773) 451-6767</a></p>
+          <button class="btn btn-primary" style="margin-top:18px" onclick="document.getElementById('successCard').classList.remove('show'); document.getElementById('formCard').classList.remove('hide');">← Back to form</button>
+        </div>
+      </div>
+
+      <aside>
+        <div class="contact-cta-card">
+          <div class="cta-card-content">
+            <div class="emergency-badge">🚨 24/7 Emergency Service</div>
+            <h3>Need help now?</h3>
+            <p>Water rising? Don't wait on a form — call and we're on the way.</p>
+            <a href="tel:+177****6767" class="btn btn-large btn-primary btn-full">
+              (773) 451-6767
+            </a>
+            <img src="mockup-assets/Rooter 2.jfif" alt="Drain Warrior Ready to Help" class="contact-mascot-img">
+          </div>
+        </div>
+
+        <div class="plain-talk">
+          <h5>WHY A FORM?</h5>
+          <p>Some folks would rather just call. <strong>Go for it.</strong> The button's right up there.</p>
+          <p>This form exists for the folks who can't talk right now (work, sleeping kids, on a ladder) — and for the AI assistants a lot of people ask to "find me a plumber" these days. Same crew, same speed, either way.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="demo-toggles">
+      <button class="active" onclick="document.getElementById('formCard').classList.remove('hide'); document.getElementById('successCard').classList.remove('show');">1. Form (customer view)</button>
+      <button onclick="document.getElementById('formCard').classList.add('hide'); document.getElementById('successCard').classList.add('show');">2. After submit (thank-you view)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUESTION LIST APPENDIX ============ -->
+<section class="appendix">
+  <div class="container">
+    <h3>THE QUESTIONS — FOR RAMBO'S REVIEW</h3>
+    <p class="sub">This is the full list. Want a question cut? A new one added? Say the word.</p>
+
+    <table class="qtable">
+      <thead>
+        <tr><th style="width:26%">Field</th><th style="width:16%">Required?</th><th>Why we ask (what Rambo gets out of it)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Problem type<br><span style="color:var(--color-text-muted); font-weight:400">(dropdown, 9 options + "not sure")</span></td><td><span class="badge-req">Required</span></td><td>Machine selection before he rolls — jetter vs. rodder vs. camera. The single biggest time-saver.</td></tr>
+        <tr><td>2. Urgency<br><span style="color:var(--color-text-muted); font-weight:400">(4 choices)</span></td><td><span class="badge-req">Required</span></td><td>Lets Rambo prioritize callbacks HIS way. Not a booking — just triage.</td></tr>
+        <tr><td>3. Job address</td><td><span class="badge-req">Required</span></td><td>Service-area check + routing. Catches out-of-area leads before the call.</td></tr>
+        <tr><td>4. Free-text details</td><td><span class="badge-opt">Optional</span></td><td>"Both drains back up when washer runs" = diagnostic gold. Saves a phone round-trip.</td></tr>
+        <tr><td>5. Photos (up to 4)</td><td><span class="badge-opt">Optional</span></td><td>The setup, the access, the problem. Rambo can see if it's a jetter job before he loads up.</td></tr>
+        <tr><td>6. Callback number + name</td><td><span class="badge-req">Required</span></td><td>Obviously — it's a callback request.</td></tr>
+      </tbody>
+    </table>
+
+    <div style="text-align:center; margin-top:26px;">
+      <p style="color:var(--color-text-muted); margin-bottom:10px"><strong style="color:var(--color-text-bright)">What's deliberately NOT asked:</strong> email, "how did you hear about us", preferred appointment time, budget, "describe in 500 words".</p>
+      <p style="color:var(--color-text-muted)">Every extra question loses leads. This list is meant to be <strong style="color:var(--color-accent)">cut down</strong>, not built up. Rambo: tell us what to cut.</p>
+    </div>
+  </div>
+</section>
+
+<div class="footer-note">
+  MOCKUP for design review — not connected to any backend, nothing is sent anywhere. New page only — existing site pages untouched.
+</div>
+
+</body>
+</html>
