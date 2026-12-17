@@ -182,7 +182,7 @@
           <!-- Q1 -->
           <div class="q-block">
             <label class="q-label"><img src="mockup-assets/icon-power-rodding-and-snaking.png" alt="" style="width:22px;height:22px;vertical-align:-4px;margin-right:8px">1. What's the problem? <span class="req">(required)</span></label>
-            <span class="q-why">→ so Rambo knows which machine to bring (jetter vs. rodder vs. camera)</span>
+            <span class="q-why">→ so he knows what he's walking into before he rolls up. The jetter, the camera, the rodder — they all live on the van, so this isn't about packing. It's about him already having the right tool in hand when he knocks.</span>
             <select class="select-input">
               <option value="">Choose the closest match…</option>
               <option>Toilet backing up / won't flush</option>
@@ -213,7 +213,7 @@
           <!-- Q3 -->
           <div class="q-block">
             <label class="q-label"><img src="mockup-assets/icon-sewer-line-repair.png" alt="" style="width:22px;height:22px;vertical-align:-4px;margin-right:8px">3. Where's the job? <span class="req">(required)</span></label>
-            <span class="q-why">→ so Rambo can route his day and confirm you're in the service area</span>
+            <span class="q-why">→ so he can route his day and confirm you're in the service area</span>
             <input class="text-input" type="text" placeholder="Street address, city">
             <div class="q-note">Serving Oak Forest, Tinley Park, Orland Park, Midlothian, Alsip, Blue Island & greater Chicagoland.</div>
           </div>
@@ -228,7 +228,7 @@
           <!-- Q5 -->
           <div class="q-block">
             <label class="q-label"><img src="mockup-assets/icon-preventive-maintenance.png" alt="" style="width:22px;height:22px;vertical-align:-4px;margin-right:8px">5. Photos or video (optional)</label>
-            <span class="q-why">→ a picture of the problem saves a conversation — and often a second trip</span>
+            <span class="q-why">→ a picture of the problem saves a conversation. He rolls up knowing the layout and the access.</span>
             <div class="upload-box" onclick="this.querySelector('input').click()">
               <img src="mockup-assets/icon-camera-inspection.png" alt="" style="width:44px;height:44px;margin-bottom:8px">
               <strong>Tap to add photos</strong> (up to 4)<br>
@@ -301,14 +301,26 @@
         <tr><th style="width:26%">Field</th><th style="width:16%">Required?</th><th>Why we ask (what Rambo gets out of it)</th></tr>
       </thead>
       <tbody>
-        <tr><td>1. Problem type<br><span style="color:var(--color-text-muted); font-weight:400">(dropdown, 9 options + "not sure")</span></td><td><span class="badge-req">Required</span></td><td>Machine selection before he rolls — jetter vs. rodder vs. camera. The single biggest time-saver.</td></tr>
+        <tr><td>1. Problem type<br><span style="color:var(--color-text-muted); font-weight:400">(dropdown, 9 options + "not sure")</span></td><td><span class="badge-req">Required</span></td><td>Tells him what he's walking into before he rolls. The equipment's already on the van — this is about knowing the problem, not packing a truck. Biggest time-saver on the list.</td></tr>
         <tr><td>2. Urgency<br><span style="color:var(--color-text-muted); font-weight:400">(4 choices)</span></td><td><span class="badge-req">Required</span></td><td>Lets Rambo prioritize callbacks HIS way. Not a booking — just triage.</td></tr>
         <tr><td>3. Job address</td><td><span class="badge-req">Required</span></td><td>Service-area check + routing. Catches out-of-area leads before the call.</td></tr>
         <tr><td>4. Free-text details</td><td><span class="badge-opt">Optional</span></td><td>"Both drains back up when washer runs" = diagnostic gold. Saves a phone round-trip.</td></tr>
-        <tr><td>5. Photos (up to 4)</td><td><span class="badge-opt">Optional</span></td><td>The setup, the access, the problem. Rambo can see if it's a jetter job before he loads up.</td></tr>
+        <tr><td>5. Photos (up to 4)</td><td><span class="badge-opt">Optional</span></td><td>The setup, the access, the problem. He sees the job before he leaves the last one.</td></tr>
         <tr><td>6. Callback number + name</td><td><span class="badge-req">Required</span></td><td>Obviously — it's a callback request.</td></tr>
       </tbody>
     </table>
+
+
+    <div style="max-width:780px; margin:36px auto 0; padding:22px 24px; background:var(--color-bg-card); border:1px solid var(--color-border-bright); border-radius:var(--radius-lg); text-align:left">
+      <h4 style="font-family:var(--font-display); font-size:1.6rem; letter-spacing:1.5px; color:var(--color-accent); margin-bottom:10px">WHAT THE AI TRIAGE DOES (WHEN WE TURN IT ON)</h4>
+      <p style="color:var(--color-text); margin-bottom:12px">Right now this form is just "collect and forward." The next step — once Rambo's seen enough real leads to know the pattern — is a filter that runs before the phone ever rings:</p>
+      <ul style="color:var(--color-text); padding-left:22px; line-height:1.7">
+        <li><strong style="color:var(--color-text-bright)">Sewer &amp; drain only.</strong> "Leaky faucet," "water heater," "toilet won't stop running" — not his trade. Instead of Rambo getting a text he'll never return, the customer gets a friendly note back: <em>"That one's outside Drain Flow's scope — we only do sewer and drain. Here's what to look for in a regular plumber."</em> Nobody wastes a call.</li>
+        <li><strong style="color:var(--color-text-bright)">Service-area check.</strong> Outside Chicagoland = polite redirect before it ever hits his phone.</li>
+        <li><strong style="color:var(--color-text-bright)">Everything gets counted.</strong> Good leads, bad leads, out-of-area, wrong-trade — all logged. So we can see exactly how many people used this form and whether it's pulling its weight. If it's dead, we kill it. If it's working, we know.</li>
+      </ul>
+      <p style="color:var(--color-text-muted); margin-top:12px; font-size:14px"><strong style="color:var(--color-text-bright)">Phase 1 (now):</strong> every lead comes straight to Rambo, no filter — so he sees the raw traffic and tells us what's junk. <strong style="color:var(--color-text-bright)">Phase 2:</strong> the filter learns from that and only pings him on the jobs he'd actually take.</p>
+    </div>
 
     <div style="text-align:center; margin-top:26px;">
       <p style="color:var(--color-text-muted); margin-bottom:10px"><strong style="color:var(--color-text-bright)">What's deliberately NOT asked:</strong> email, "how did you hear about us", preferred appointment time, budget, "describe in 500 words".</p>
