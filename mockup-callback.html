@@ -47,28 +47,21 @@
   .plain-talk p { font-size: 14px; color: var(--color-text-muted); }
   .plain-talk p + p { margin-top: 8px; }
 
-  /* the site header is position:fixed (z-index 1000, ~220px tall on mobile —
-     multi-row wrap). This is MOCKUP-ONLY: in the REAL build the banner won't
-     exist and the site's own header spacing works as-is (all existing pages). */
+  /* The site header is position:fixed. In the REAL build the mockup banner
+     won't exist, so on the live pages the header sits at the top by itself.
+     On THIS mockup page we pin the banner below the fixed header so the two
+     never overlap. Header height differs mobile vs desktop — offset each. */
   .mock-banner {
     position: relative;
     z-index: 2000;
-    margin-top: 220px;
+    margin-top: 106px;
+  }
+  @media (max-width: 768px) {
+    .mock-banner { margin-top: 106px; }
   }
 
-
-  /* MOCKUP-ONLY: give the fixed header a solid base background so body copy
-     can never bleed through it (the site's .header is transparent until
-     .scrolled, which is fine on its own pages but this mockup is one long
-     dense page — a transparent header reads as broken here). */
-  .header {
-    background: rgba(15, 20, 25, 0.97);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 1px var(--color-border);
-  }
-  .header.scrolled {
-    background: #0f1419;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), 0 0 1px var(--color-border);
-  }
+  /* NOTE: no .header background override — the mockup uses the site's REAL
+     header styling (transparent until .scrolled), identical to live pages. */
 
   /* form field spacing */
   .q-block { margin-bottom: 22px; }
@@ -150,11 +143,11 @@
 
 <header class="header">
   <div class="container header-content">
-    <a class="logo" href="https://drainflowpro.com/">
+    <a href="https://drainflowpro.com/" class="logo">
       <img src="mockup-assets/Drain Flow crest.jfif" alt="Drain Flow Sewer and Plumbing" class="logo-img">
       <div class="logo-text">
-        <h1>DRAIN FLOW</h1>
-        <div class="tagline">Sewer & Plumbing Specialists</div>
+        <span class="logo-name">Drain Flow</span>
+        <span class="logo-tagline">Sewer & Plumbing</span>
       </div>
     </a>
     <nav class="nav" aria-label="Main navigation">
@@ -167,8 +160,15 @@
       <a href="https://drainflowpro.com/faq.html">FAQ</a>
       <a href="https://drainflowpro.com/contact.html">Contact</a>
     </nav>
-    <a href="tel:+177****6767" class="header-phone">📞 (773) 451-6767</a>
-    <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <a href="tel:+177****6767" class="btn btn-primary header-cta">
+      <span class="btn-icon">📞</span>
+      Call Now
+    </a>
+    <button class="mobile-menu-btn" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </header>
 
