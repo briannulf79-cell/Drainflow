@@ -56,6 +56,20 @@
     margin-top: 220px;
   }
 
+
+  /* MOCKUP-ONLY: give the fixed header a solid base background so body copy
+     can never bleed through it (the site's .header is transparent until
+     .scrolled, which is fine on its own pages but this mockup is one long
+     dense page — a transparent header reads as broken here). */
+  .header {
+    background: rgba(15, 20, 25, 0.97);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 1px var(--color-border);
+  }
+  .header.scrolled {
+    background: #0f1419;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), 0 0 1px var(--color-border);
+  }
+
   /* form field spacing */
   .q-block { margin-bottom: 22px; }
   .q-label { display: block; font-weight: 600; color: var(--color-text-bright); margin-bottom: 4px; }
